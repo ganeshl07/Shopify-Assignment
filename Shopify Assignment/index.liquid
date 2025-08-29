@@ -1,0 +1,24 @@
+<div class="product-page">
+  
+  <div class="product-image" style="position: relative;">
+    <img 
+      src="{{ product.featured_image | img_url: '600x600' }}" 
+      alt="{{ product.title }}" 
+      loading="lazy" 
+      style="width:100%; border-radius: 10px;"
+    >
+    
+    
+    {% if product.compare_at_price_max > product.price %}
+      {% assign discount = product.compare_at_price_max | minus: product.price | times: 100 | divided_by: product.compare_at_price_max %}
+      <div class="discount-badge">
+        {{ discount | round }}% OFF
+      </div>
+    {% endif %}
+  </div>
+
+  
+  {% if product.metafields.custom.sale_end_date %}
+    <div id="countdown-timer" data-sale-end="{{ product.metafields.custom.sale_end_date }}"></div>
+  {% endif %}
+</div>
